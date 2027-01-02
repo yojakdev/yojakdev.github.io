@@ -11,7 +11,17 @@
 @media(max-width:870px){.hero-grid,.grid,.methods,.scenario-summary{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-controls{grid-template-columns:1fr 1fr}.scenario-controls .route-field{grid-column:1/-1}}
 @media(max-width:480px){.wrap{width:calc(100% - 24px)}.hero{padding:24px 0}.hero-insight{padding:14px}.panel{padding:13px;border-radius:13px}.kpis{gap:9px}.kpi strong.value{font-size:23px}.kpi p:last-child{font-size:10px}.filter label{font-size:11px}select,button{font-size:12px;padding:7px}.row{grid-template-columns:minmax(85px,.9fr) minmax(52px,1fr) auto;gap:6px;font-size:11px}.row button{font-size:11px;padding:4px}.nav{gap:10px}.nav a,.brand{font-size:12px}.jump .wrap{gap:11px}.metric-mini{padding:7px}.metric-mini b{font-size:17px}.scenario-plot text{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><a class="skip" href="#main">Skip to dashboard</a>
+</style><link rel="canonical" href="https://yojakdev.github.io/dashboards/taxi-eta.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yojakdev.github.io/dashboards/taxi-eta.html">
+<meta property="og:title" content="NYC Taxi ETA Lab | Yojak Choubisa">
+<meta property="og:description" content="Historical taxi trip duration predictions with calibrated uncertainty.">
+<meta property="og:image" content="https://yojakdev.github.io/assets/social-taxi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="NYC Taxi ETA Lab | Yojak Choubisa preview">
+<meta name="twitter:card" content="summary_large_image">
+</head><body><a class="skip" href="#main">Skip to dashboard</a>
 <header class="top"><div class="wrap topinner"><a class="brand" href="../"><span class="mark" aria-hidden="true">YC</span>Yojak Choubisa</a><nav class="nav" aria-label="Navigation"><a href="../#projects">Portfolio</a><a href="../projects/taxi-eta.html">Case study</a><a href="https://github.com/yojakdev/nyc-taxi-eta-uncertainty">Source</a><label class="theme-pref" hidden>Theme <select id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav></div></header>
 <section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">Trip duration / Historical TLC data</p><h1>How much should<br>you trust an ETA?</h1><p>A point estimate is not enough. Explore predicted trip-duration ranges and evaluate how often they covered actual durations in held-out March 2025 yellow taxi records.</p><span class="notice">Real public TLC records · Historical model · Not a live routing service</span></div><aside class="hero-insight"><h2>Documented model example · Midtown Center → Times Sq</h2><div class="hero-range"><strong>5–18 min</strong><span>Point estimate: 10 min</span></div><div class="hero-track" aria-label="Point ETA ten minutes; interval five to eighteen minutes"><i></i><b></b></div><div class="hero-axis"><span>0 min</span><span>25 min</span></div><p>Wednesday, 5 pm NYC local hour. Model inference only, not an observed trip. Includes in-car travel time, not pickup waiting.</p></aside></div></section>
 <nav class="jump" aria-label="Dashboard sections"><div class="wrap"><a href="#overview">Holdout Results</a><a href="#scenario">ETA Explorer</a><a href="#bands">Time Bands</a><a href="#routes">Route Slices</a><a href="#methods">Methodology</a></div></nav>
