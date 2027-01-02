@@ -2,7 +2,7 @@
   "name": "formready-tests",
   "private": true,
   "scripts": {
-    "test": "node --test unit.test.mjs && node integration.cjs"
+    "test": "node --test unit.test.mjs easy-size.test.mjs && node integration.cjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",

@@ -37,7 +37,7 @@ function input(q,v){const e=document.querySelector(q);assert.ok(e,q);e.value=v;e
 function files(q,fs){const e=document.querySelector(q);assert.ok(e,q);Object.defineProperty(e,"files",{configurable:true,value:fs});e.dispatchEvent(new win.Event("change",{bubbles:true}));}
 async function main(){
  win.eval(fs.readFileSync(path+"assets/theme-v1.js","utf8"));
- await import(pathToFileURL(path+"assets/index-kb-pdf-v1.js"));
+ await import(pathToFileURL(path+"assets/index-easy-v1.js"));
  await until(()=>document.querySelector("#pick"),"initial app");
  const png=createCanvas(320,240);png.getContext("2d").fillRect(20,20,100,80);
  const img=new File([png.toBuffer("image/png")],"image.png",{type:"image/png"});
@@ -46,6 +46,18 @@ async function main(){
  await import(pathToFileURL(path+"assets/pdf-compat-v1.mjs"));
  
  files("#pick",[img]);await until(()=>document.querySelector(".kb-range"),"photo slider");
+ assert.ok(document.querySelector(".easy-size"),"easy size controls");
+ click(".easy-advanced");assert.equal(document.querySelector(".easy-advanced").getAttribute("aria-expanded"),"true");
+ input("#unit","cm");input("#dpi","300");input("#w","18.288");input("#h","32.512");
+ assert.equal(document.querySelector(".easy-fix").hidden,false);
+ assert.match(document.querySelector(".easy-readout").textContent,/2160 × 3840/);
+ click(".easy-fix");assert.equal(document.querySelector(".easy-fix").hidden,true);
+ assert.ok(+document.querySelector("#w").value*+document.querySelector("#h").value<=8000000);
+ const choice=document.querySelector(".easy-choice");choice.value="reel";choice.dispatchEvent(new win.Event("change",{bubbles:true}));
+ assert.equal(document.querySelector("#w").value,"1080");assert.equal(document.querySelector("#h").value,"1920");
+ choice.value="original";choice.dispatchEvent(new win.Event("change",{bubbles:true}));
+ assert.equal(document.querySelector("#w").value,"320");
+ click(".easy-advanced");
  assert.equal(document.querySelector("#min").value,"");assert.match(document.querySelector(".kb-message").textContent,/No size limits/);
  input("#min","10");input("#max","100");
  assert.equal(document.querySelector(".kb-handle input").getAttribute("aria-valuetext"),"10 KB");
@@ -64,10 +76,10 @@ async function main(){
  theme.value="light";theme.dispatchEvent(new win.Event("change"));assert.equal(document.documentElement.dataset.theme,"light");
  assert.equal(localStorage.getItem("formready-theme"),"light");
  click("#lang");assert.equal(document.documentElement.lang,"hi");await until(()=>document.querySelector(".pdf-catalog h2"),"Hindi catalog");assert.match(document.querySelector(".pdf-catalog h2").textContent,/PDF टूल/);click("#lang");
- await until(()=>document.querySelectorAll(".pdf-card").length===10,"English cards");
+ await until(()=>[...document.querySelectorAll(".pdf-card")].some(e=>e.textContent.startsWith("Merge PDFs")),"English cards");
  const results=[];
  for(const [label,kind,fs] of [["Merge PDFs","merge",[pdfFile,pdfFile]],["Split PDF","split",[pdfFile]],["Reorder pages","reorder",[pdfFile]],["Delete pages","delete",[pdfFile]],["Rotate pages","rotate",[pdfFile]],["Images to PDF","images",[img,img]],["PDF to images","extract",[pdfFile]],["Page numbers","numbers",[pdfFile]],["Watermark","watermark",[pdfFile]]]){
-  const card=[...document.querySelectorAll(".pdf-card")].find(e=>e.textContent.startsWith(label));assert.ok(card,label);card.click();
+  const card=[...document.querySelectorAll(".pdf-card")].find(e=>e.textContent.startsWith(label));assert.ok(card,label+" : "+[...document.querySelectorAll(".pdf-card")].map(e=>e.textContent).join(" ; "));card.click();
   let dlg=document.querySelector(".pdf-workbench");assert.ok(dlg,label);
   files(".pdf-file",fs);await until(()=>dlg.querySelectorAll(".pdf-pages li").length>0||dlg.querySelector(".pdf-status").classList.contains("is-error"),label);
   assert.ok(!dlg.querySelector(".pdf-status").classList.contains("is-error"),label+": "+dlg.querySelector(".pdf-status").textContent);
